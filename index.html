@@ -37,6 +37,10 @@ section{padding:46px 0; border-top:1px solid var(--line)}
 /* header */
 header{padding:72px 0 46px}
 header h1{font-size:40px; margin:0 0 10px}
+.top{display:flex; gap:28px; align-items:flex-start}
+.top>div{flex:1; min-width:0}
+.avatar{width:132px; height:132px; border-radius:50%; object-fit:cover; object-position:50% 25%;
+  border:1px solid var(--line); flex:none; margin-top:6px}
 .role{font-size:18px; color:var(--muted); margin:0 0 22px}
 .lede{font-size:19px; margin:0 0 24px}
 .links{display:flex; flex-wrap:wrap; gap:10px; font-family:system-ui,sans-serif; font-size:14px}
@@ -96,6 +100,8 @@ footer{padding:40px 0 60px; border-top:1px solid var(--line);
 <div class="wrap">
 
 <header>
+ <div class="top">
+  <div>
   <h1>Hyemin Kang</h1>
   <p class="role">Post-Master's Fellow, Synthetic Biology Research Center, KRIBB</p>
   <p class="lede">
@@ -103,6 +109,9 @@ footer{padding:40px 0 60px; border-top:1px solid var(--line);
     the design–build–test–learn loop actually close — from ML-guided variant design and robotic
     liquid handling to the software that schedules my own week.
   </p>
+  </div>
+  <img class="avatar" src="photos/portrait.jpg" alt="Hyemin Kang" onerror="this.remove()">
+ </div>
   <nav class="links">
     <a class="primary" href="cv.pdf">Curriculum Vitae (PDF)</a>
     <a href="#research">Research</a>
@@ -313,8 +322,12 @@ footer{padding:40px 0 60px; border-top:1px solid var(--line);
 <script>
 // Add a photo: drop the file in photos/ and add one line here.
 const PHOTOS = [
-  {src:"photos/chibio.jpg",  title:"Chi.Bio chemostat",
-   caption:"Benchtop continuous culture under Python control — the first in the lab. Steady state held for 73 h."},
+  {src:"photos/chibio-setup.jpg", title:"Chi.Bio chemostat, running",
+   caption:"Benchtop continuous culture under Python control — the first in the lab. Dilution rates 0.2 / 0.4 / 0.6 h⁻¹, steady state held for 73 h."},
+  {src:"photos/chibio-reactor.jpg", title:"Reactor and pump train",
+   caption:"Pharmed tubing after the earlier material leaked; silicon stopper and blunt needle to hold internal pressure. Every one of these was its own failure first."},
+  {src:"photos/chibio-od.jpg", title:"OD regulation readout",
+   caption:"Live OD, thermometry and pumping. The interface was modified for this experiment with a CS collaborator."},
 ];
 
 document.getElementById("gallery").innerHTML = PHOTOS.map(p => `
