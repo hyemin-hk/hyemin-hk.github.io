@@ -35,7 +35,20 @@ h3{font-size:19px; margin:0 0 6px}
 section{padding:46px 0; border-top:1px solid var(--line)}
 
 /* header */
-header{padding:72px 0 46px}
+#bar{position:sticky; top:0; z-index:50; background:color-mix(in srgb, var(--bg) 88%, transparent);
+  backdrop-filter:saturate(1.6) blur(10px); border-bottom:1px solid var(--line)}
+.bar-in{display:flex; align-items:center; gap:18px; height:52px;
+  font-family:system-ui,-apple-system,"Segoe UI",Pretendard,sans-serif}
+.bar-name{font-weight:650; font-size:15px; text-decoration:none; color:var(--fg); white-space:nowrap}
+.bar-links{display:flex; gap:4px; margin-left:auto; overflow-x:auto; scrollbar-width:none}
+.bar-links::-webkit-scrollbar{display:none}
+.bar-links a{font-size:14px; text-decoration:none; color:var(--muted);
+  padding:6px 10px; border-radius:7px; white-space:nowrap}
+.bar-links a:hover{color:var(--fg); background:var(--accent-soft)}
+.bar-links a.on{color:var(--accent); background:var(--accent-soft)}
+section{scroll-margin-top:64px}
+
+header{padding:56px 0 46px}
 header h1{font-size:40px; margin:0 0 10px}
 .top{display:flex; gap:28px; align-items:flex-start}
 .top>div{flex:1; min-width:0}
@@ -104,9 +117,9 @@ figure[tabindex]:focus-visible{outline:2px solid var(--accent); outline-offset:2
 
 footer{padding:40px 0 60px; border-top:1px solid var(--line);
   font-family:system-ui,sans-serif; font-size:14px; color:var(--muted)}
-#theme{position:fixed; top:14px; right:14px; width:34px; height:34px; border-radius:50%;
+#theme{position:fixed; bottom:16px; right:16px; width:34px; height:34px; border-radius:50%;
   border:1px solid var(--line); background:var(--card); color:var(--muted); cursor:pointer; font-size:15px}
-@media(max-width:600px){header{padding:52px 0 36px} header h1{font-size:32px} section{padding:38px 0}}
+@media(max-width:600px){.bar-name{display:none} header{padding:32px 0 36px} header h1{font-size:32px} section{padding:38px 0}}
 </style>
 </head>
 <body>
@@ -124,9 +137,24 @@ footer{padding:40px 0 60px; border-top:1px solid var(--line);
 
 <button id="theme" title="Toggle theme">◐</button>
 
+<nav id="bar">
+  <div class="wrap bar-in">
+    <a class="bar-name" href="#top">Hyemin Kang</a>
+    <div class="bar-links">
+      <a href="#about">About</a>
+      <a href="#research">Research</a>
+      <a href="#software">Software</a>
+      <a href="#publications">Papers</a>
+      <a href="#talks">Conferences</a>
+      <a href="#lab">Lab</a>
+      <a href="cv.pdf">CV</a>
+    </div>
+  </div>
+</nav>
+
 <div class="wrap">
 
-<header>
+<header id="top">
  <div class="top">
   <div>
   <h1>Hyemin Kang</h1>
@@ -141,14 +169,27 @@ footer{padding:40px 0 60px; border-top:1px solid var(--line);
  </div>
   <nav class="links">
     <a class="primary" href="cv.pdf">Curriculum Vitae (PDF)</a>
-    <a href="#research">Research</a>
-    <a href="#software">Software</a>
-    <a href="#publications">Publications</a>
-    <a href="#lab">Lab</a>
     <a href="https://orcid.org/0009-0001-4520-5574">ORCID</a>
     <a href="mailto:hyeminkang.hk@gmail.com">Email</a>
+    <a href="https://github.com/hyemin-hk">GitHub</a>
   </nav>
 </header>
+
+<section id="about">
+  <h2>About</h2>
+  <p>I am a Post-Master's Fellow at KRIBB, where I run machine-learning-guided directed evolution
+     of an isoprene synthase on a semi-automated biofoundry chain. Before that I did my M.S. at
+     Kyungpook National University, where I built a minicell platform in
+     <i>Lactiplantibacillus plantarum</i> — a strain with no precedent in the lab — and published
+     the method as first author.</p>
+  <p>What connects the two is a preference for hosts that have not been made convenient yet.
+     A non-model organism forces you to build the measurement before you can trust any result,
+     and that is the part of the work I keep choosing: deciding what counts as evidence, then
+     making the instrument, the protocol or the software that produces it.</p>
+  <p><b>Research interests</b> — microbial chassis engineering for greenhouse-gas valorization and
+     environmental application; engineered probiotics and live biotherapeutics; closing the
+     design–build–test–learn loop with ML-guided design and laboratory automation.</p>
+</section>
 
 <section id="research">
   <h2>Research</h2>
@@ -331,8 +372,26 @@ footer{padding:40px 0 60px; border-top:1px solid var(--line);
       M.S. thesis, Kyungpook National University.</p>
   </div>
 
-  <p class="contrib">Five conference presentations (KIChE 2026, KSIEC 2025 ×2, KMB 2024 ×2) are listed in the
-    <a href="cv.pdf">CV</a>.</p>
+</section>
+
+<section id="talks">
+  <h2>Conferences</h2>
+  <div class="pub"><p class="authors">Emelianov, G., <b>Kang, H.</b>, Lee, S. G., &amp; Lee, H.
+    "Biofoundry-enabled isoprene synthase engineering based on semi-automated DBTL cycles."
+    <span class="venue">Korean Institute of Chemical Engineers (KIChE) Spring Meeting</span>, Apr. 2026.</p></div>
+  <div class="pub"><p class="authors">Emelianov, G., <b>Kang, H.</b>, Lee, S. G., &amp; Lee, H.
+    "Isoprene synthase engineering using semi-automated biofoundry workflows with an accessible
+    computational tool system."
+    <span class="venue">Korean Society of Industrial and Engineering Chemistry (KSIEC)</span>, Nov. 2025.</p></div>
+  <div class="pub"><p class="authors">Kim, T., <b>Kang, H.</b>, &amp; Lee, H.
+    "Rapid and efficient enzyme screening workflows based on cell-free systems with automation."
+    <span class="venue">Korean Society of Industrial and Engineering Chemistry (KSIEC)</span>, Nov. 2025.</p></div>
+  <div class="pub"><p class="authors"><b>Kang, H.</b>, Kim, D. H., &amp; Kim, J. H.
+    "Development of minicells from <i>Lactobacillus plantarum</i> for a safe vaccine delivery system."
+    <span class="venue">Korean Society for Microbiology and Biotechnology (KMB)</span>, Jun. 2024.</p></div>
+  <div class="pub"><p class="authors"><b>Kang, H.</b> &amp; Kim, J. H.
+    "Development of <i>Lactobacillus</i> minicells for a safe vaccine delivery system."
+    <span class="venue">KMB Yeungnam Branch Meeting</span>, Feb. 2024.</p></div>
 </section>
 
 <section id="lab">
@@ -392,6 +451,16 @@ document.addEventListener("keydown", e => {
 });
 lb.addEventListener("click", e => { if (e.target === lb) lb.close(); });
 document.getElementById("lb-close").onclick = () => lb.close();
+
+// 스크롤 위치에 따라 현재 카테고리 표시
+const barLinks = [...document.querySelectorAll(".bar-links a[href^='#']")];
+const io = new IntersectionObserver(es => {
+  es.forEach(en => {
+    if (!en.isIntersecting) return;
+    barLinks.forEach(a => a.classList.toggle("on", a.getAttribute("href") === "#" + en.target.id));
+  });
+}, {rootMargin:"-56px 0px -70% 0px"});
+document.querySelectorAll("section[id]").forEach(sec => io.observe(sec));
 
 const btn = document.getElementById("theme");
 try { if (localStorage.theme) document.documentElement.dataset.theme = localStorage.theme; } catch(e){}
