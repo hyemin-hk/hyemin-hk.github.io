@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hyemin Kang — Microbial Chassis Engineering</title>
+<meta name="description" content="Hyemin Kang — synthetic biologist at KRIBB. Machine-learning-guided enzyme evolution, minicell platforms, and lab automation.">
+<style>
+:root{
+  --bg:#fbfaf8; --fg:#1d1c1a; --muted:#6b6862; --line:#e4e0d8;
+  --accent:#2f6f5e; --accent-soft:#eaf2ef; --card:#ffffff;
+  --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,monospace;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#15161a; --fg:#eceae6; --muted:#9a968e; --line:#2b2d33;
+    --accent:#7fc9b2; --accent-soft:#1c2a27; --card:#1b1d22;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#15161a; --fg:#eceae6; --muted:#9a968e; --line:#2b2d33;
+  --accent:#7fc9b2; --accent-soft:#1c2a27; --card:#1b1d22;
+}
+*{box-sizing:border-box}
+body{
+  margin:0; background:var(--bg); color:var(--fg);
+  font:17px/1.65 "Charter","Iowan Old Style",Georgia,"Noto Serif KR",serif;
+  -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:760px; margin:0 auto; padding:0 16px}
+a{color:var(--accent); text-underline-offset:3px}
+h1,h2,h3{font-family:system-ui,-apple-system,"Segoe UI",Pretendard,sans-serif; line-height:1.25; letter-spacing:-.015em}
+h2{font-size:14px; text-transform:uppercase; letter-spacing:.12em; color:var(--muted); margin:0 0 20px}
+h3{font-size:19px; margin:0 0 6px}
+section{padding:46px 0; border-top:1px solid var(--line)}
+
+/* header */
+header{padding:72px 0 46px}
+header h1{font-size:40px; margin:0 0 10px}
+.role{font-size:18px; color:var(--muted); margin:0 0 22px}
+.lede{font-size:19px; margin:0 0 24px}
+.links{display:flex; flex-wrap:wrap; gap:10px; font-family:system-ui,sans-serif; font-size:14px}
+.links a{
+  display:inline-block; padding:7px 14px; border:1px solid var(--line);
+  border-radius:999px; text-decoration:none; background:var(--card);
+}
+.links a:hover{border-color:var(--accent)}
+.links a.primary{background:var(--accent); border-color:var(--accent); color:var(--bg)}
+
+/* cards */
+.item{margin-bottom:30px}
+.item:last-child{margin-bottom:0}
+.meta{font-family:system-ui,sans-serif; font-size:13px; color:var(--muted); margin:0 0 10px}
+.item p{margin:0 0 10px}
+ul{margin:0 0 10px; padding-left:19px}
+li{margin-bottom:5px}
+.tags{display:flex; flex-wrap:wrap; gap:6px; margin-top:12px}
+.tag{
+  font-family:var(--mono); font-size:11.5px; padding:3px 9px; border-radius:4px;
+  background:var(--accent-soft); color:var(--accent);
+}
+
+/* software highlight */
+.feature{
+  background:var(--card); border:1px solid var(--line); border-radius:12px;
+  padding:26px 24px; margin-bottom:18px;
+}
+.feature h3{font-size:21px}
+.kicker{font-family:system-ui,sans-serif; font-size:12px; letter-spacing:.1em;
+  text-transform:uppercase; color:var(--accent); margin:0 0 8px; font-weight:600}
+.note{font-size:15px; color:var(--muted); font-style:italic; margin-top:14px}
+
+/* publications */
+.pub{margin-bottom:22px; font-size:16px}
+.pub .authors b{color:var(--fg)}
+.pub .venue{font-style:italic}
+.pub .contrib{font-size:14.5px; color:var(--muted); margin-top:6px}
+
+/* gallery */
+.gallery{display:grid; grid-template-columns:repeat(auto-fill,minmax(210px,1fr)); gap:14px}
+figure{margin:0; background:var(--card); border:1px solid var(--line); border-radius:10px; overflow:hidden}
+figure img{width:100%; aspect-ratio:4/3; object-fit:cover; display:block; background:var(--accent-soft)}
+figcaption{font-family:system-ui,sans-serif; font-size:13px; color:var(--muted); padding:10px 12px; line-height:1.45}
+figcaption b{color:var(--fg); font-weight:600; display:block; margin-bottom:2px}
+
+footer{padding:40px 0 60px; border-top:1px solid var(--line);
+  font-family:system-ui,sans-serif; font-size:14px; color:var(--muted)}
+#theme{position:fixed; top:14px; right:14px; width:34px; height:34px; border-radius:50%;
+  border:1px solid var(--line); background:var(--card); color:var(--muted); cursor:pointer; font-size:15px}
+@media(max-width:600px){header{padding:52px 0 36px} header h1{font-size:32px} section{padding:38px 0}}
+</style>
+</head>
+<body>
+<button id="theme" title="Toggle theme">◐</button>
+
+<div class="wrap">
+
+<header>
+  <h1>Hyemin Kang</h1>
+  <p class="role">Post-Master's Fellow, Synthetic Biology Research Center, KRIBB</p>
+  <p class="lede">
+    I turn non-model microbes into purpose-built chassis, and I build the tooling that makes
+    the design–build–test–learn loop actually close — from ML-guided variant design and robotic
+    liquid handling to the software that schedules my own week.
+  </p>
+  <nav class="links">
+    <a class="primary" href="cv.pdf">Curriculum Vitae (PDF)</a>
+    <a href="#research">Research</a>
+    <a href="#software">Software</a>
+    <a href="#publications">Publications</a>
+    <a href="#lab">Lab</a>
+    <a href="https://orcid.org/0009-0001-4520-5574">ORCID</a>
+    <a href="mailto:hyeminkang.hk@gmail.com">Email</a>
+  </nav>
+</header>
+
+<section id="research">
+  <h2>Research</h2>
+
+  <div class="item">
+    <h3>Machine-learning-guided directed evolution of isoprene synthase</h3>
+    <p class="meta">KRIBB · 2025–present · Supervisor: Dr. Hyewon Lee</p>
+    <p>
+      Replacing one-shot prediction with a round-wise retraining loop: EVOLVEpro (ESM-2 embeddings
+      + few-shot active learning) proposes 95 variants per plate, <i>E. coli</i> screens them, and the
+      measured activities become the next round's training data.
+    </p>
+    <ul>
+      <li>~280 variants designed, built and screened across five single-mutant libraries;
+          best variants at <b>1.78-fold</b> and <b>1.72-fold</b> of wild-type activity on triplicate re-measurement.</li>
+      <li>Showed that <b>single-replicate screening carries no rank information</b> — two-thirds of the
+          hit list reordered on re-measurement — which became the argument for a two-stage screen
+          and for moving into combinatorial multi-mutant space.</li>
+      <li>First experimental comparison of five MSA input pools for coevolution-based design:
+          pool choice changes <i>where</i> variants are found but not the hit rate (permutation <i>p</i> = 0.40).</li>
+      <li>~80% of the positions chosen by the language model do not overlap those chosen by coevolution —
+          mapped onto the PtIspS domain architecture to explain why.</li>
+    </ul>
+    <div class="tags">
+      <span class="tag">EVOLVEpro</span><span class="tag">ESM-2</span><span class="tag">active learning</span>
+      <span class="tag">site-directed mutagenesis</span><span class="tag">headspace GC-FID</span>
+      <span class="tag">Nanopore NGS</span>
+    </div>
+  </div>
+
+  <div class="item">
+    <h3>Minicells from <i>Lactiplantibacillus plantarum</i> as a delivery platform</h3>
+    <p class="meta">Kyungpook National University · 2023–2025 · Advisor: Prof. Juhyun Kim</p>
+    <p>
+      Can a GRAS commensal be converted into an anucleate, chromosome-free delivery vesicle?
+      The strain had no precedent in the lab; I established the line of work end to end — from
+      genome editing to quantitative analysis — and published the method as first author.
+    </p>
+    <ul>
+      <li>Built the Δ<i>minCD</i> strain by Campbell-type integration, after tracing the first design's
+          total failure to ectopic recombination that preserved the target locus.</li>
+      <li>Established purification (differential centrifugation → 0.8 µm filtration → ceftriaxone lysis)
+          and verified anucleate status by four independent methods.</li>
+      <li>Introduced a Python-controlled benchtop chemostat — the lab's first — held steady state
+          for 73 h, and showed <b>minicell yield peaks at an intermediate growth rate</b> and exceeds batch culture.</li>
+      <li>Chased an irreproducible EGFP signal to its real cause: overnight culture sits at pH 3–4,
+          where the EGFP chromophore is protonated and quenched. Redesigned around an acid-stable
+          red fluorescent protein.</li>
+    </ul>
+    <div class="tags">
+      <span class="tag">homologous recombination</span><span class="tag">flow cytometry</span>
+      <span class="tag">chemostat</span><span class="tag">surface display</span><span class="tag">NTA</span>
+    </div>
+  </div>
+
+  <div class="item">
+    <h3>Biofoundry automation and method development</h3>
+    <p class="meta">KRIBB · 2025–present</p>
+    <ul>
+      <li>Operate a semi-automated mutagenesis and screening chain:
+          Echo 525 → JANUS G3 → Zephyr → CPX-alpha → Fragment Analyzer 5400 → GridION.</li>
+      <li>Rewrote the inverse-PCR mutagenesis protocol as the center's <b>Rev.2 standard</b>, showing that
+          per-plate cost is dominated by tip count rather than reaction volume.</li>
+      <li>Developed and validated headspace GC-FID isoprene quantification
+          (LOD 0.275 mg/L, &lt;1% matrix effect on calibration slope).</li>
+      <li>Diagnosed a 96-well competent-cell failure as <b>date-clustered rather than plate-clustered</b>
+          by Poisson analysis of empty wells, and designed the control that separates the two.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="software">
+  <h2>Software I build</h2>
+
+  <div class="feature">
+    <p class="kicker">Lab automation · design led</p>
+    <h3>KUMA — from variant list to well-level genotype</h3>
+    <p>
+      An end-to-end pipeline joining the two ends of a mutagenesis round that used to be manual:
+      <b>KURO</b> turns a variant candidate list into primer designs and liquid-handler plate maps
+      (Echo or JANUS), and <b>MAME</b> takes the Nanopore run folder and resolves it by combinatorial
+      demultiplexing to well-level read assignment.
+    </p>
+    <p>
+      I specified, designed and drove it across three project proposals and twenty-odd revision
+      rounds with the developer who implemented it. Benchmarked against a full round of manual
+      design: <b>8 design errors eliminated</b> and the <b>Tm spread halved</b> (SD 0.74 → 0.39 °C).
+      That design window is now the standard in the center.
+    </p>
+    <div class="tags"><span class="tag">primer design</span><span class="tag">plate mapping</span>
+      <span class="tag">demultiplexing</span><span class="tag">human error removal</span></div>
+  </div>
+
+  <div class="feature">
+    <p class="kicker">Personal tooling · built and maintained solo</p>
+    <h3>비서 (<i>Biseo</i>, "assistant") — a research assistant built for one user</h3>
+    <p>
+      Having specified an automation tool for the lab, I wanted to know what the whole loop felt
+      like when there was no one else to hand it to. So I built my own desktop assistant —
+      Next.js + React in a Tauri (Rust) shell, no server and no login, running as a single Windows
+      executable I ship to myself.
+    </p>
+    <ul>
+      <li><b>Papers delivered daily.</b> A keyword pipeline queries PubMed, arXiv and bioRxiv, ranks
+          every hit against my research profile, and sorts it into <i>must-read / recommended /
+          peripheral</i>. It groups by source publication date rather than collection date, so a few
+          days away doesn't collapse into one undifferentiated pile — the screen is built for
+          <i>not missing things</i>, not for reading.</li>
+      <li><b>Planning at week, month and quarter scale.</b> Goals render as a Gantt-style timeline
+          linked to the individual tasks underneath them, so the quarter and this afternoon stay
+          on the same surface.</li>
+      <li><b>AI-assisted scheduling.</b> Unassigned items are placed into the calendar by an LLM
+          rather than by me — with the constraint that nothing reaches the calendar without
+          passing through that assignment step.</li>
+      <li><b>The feature that justifies the whole thing:</b> a task can carry a <i>waiting</i> time
+          separate from its hands-on time. A 16 h incubation started in the afternoon costs the
+          next day, so the scheduler front-loads anything with a wait attached. No general-purpose
+          planner knows that; mine does because I wrote it.</li>
+      <li>Two machines stay in sync through a single JSON file in a private repository,
+          three-way merged.</li>
+    </ul>
+    <p class="note">
+      It is in continuous revision, and things that worked last week occasionally stop working.
+      That is the honest cost of a tool with exactly one user and no release cycle — and it has
+      still been the single most useful piece of software in my week.
+    </p>
+    <div class="tags"><span class="tag">TypeScript</span><span class="tag">React</span>
+      <span class="tag">Tauri / Rust</span><span class="tag">Python</span>
+      <span class="tag">LLM APIs</span><span class="tag">cross-compilation</span></div>
+
+    <!-- 캡처를 photos/ 에 넣으면 자동으로 뜬다. 없으면 조용히 사라진다. -->
+    <div class="gallery" style="margin-top:20px">
+      <figure><img src="photos/biseo-calendar.png" alt="Calendar view"
+        onerror="this.closest('figure').remove()" loading="lazy">
+        <figcaption><b>Calendar</b>Tasks dropped onto a day, with waiting time scheduled around.</figcaption></figure>
+      <figure><img src="photos/biseo-papers.png" alt="Paper feed"
+        onerror="this.closest('figure').remove()" loading="lazy">
+        <figcaption><b>Paper feed</b>Each day's hits sorted into must-read, recommended and peripheral.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section id="publications">
+  <h2>Publications &amp; patent</h2>
+
+  <div class="pub">
+    <p class="authors"><b>Kang, H.</b>, Kim, D., &amp; Kim, J. (2025).
+      Protocol for the generation and purification of minicells from
+      <i>Lactiplantibacillus plantarum</i>.
+      <span class="venue">Journal of Microbiology</span>, 63(5), e2412002.
+      <a href="https://doi.org/10.71150/jm.2412002">doi:10.71150/jm.2412002</a></p>
+    <p class="contrib">First author. Cited five times by the follow-up platform paper as the
+      methodological basis, including as the source of its only strain.</p>
+  </div>
+
+  <div class="pub">
+    <p class="authors">Park, J., Chang, S., <b>Kang, H.</b>, Yi, S., Jang, I. H., Lee, K. A.,
+      Kim, D., &amp; Kim, J. (2025). A safe and versatile minicell platform derived from
+      <i>Lactiplantibacillus plantarum</i> for biotechnological applications.
+      <span class="venue">Journal of Microbiology and Biotechnology</span>, 35, e2507031.
+      <a href="https://doi.org/10.4014/jmb.2503.07031">doi:10.4014/jmb.2503.07031</a></p>
+    <p class="contrib">Performed the majority of the experimental work reported, excluding the
+      animal study and Figs. 1 and 2A. Figures 2B, 2C and 4 continue directly from my M.S. thesis.</p>
+  </div>
+
+  <div class="pub">
+    <p class="authors">Kim, D. H., Kim, J. H., &amp; <b>Kang, H. M.</b>
+      <i>Minicells derived from</i> Lactobacillus <i>sp. and their use.</i>
+      Korean patent <b>KR 10-2755505 B1</b> — granted 2025.</p>
+    <p class="contrib">Co-inventor, three named inventors.</p>
+  </div>
+
+  <div class="pub">
+    <p class="authors"><b>Kang, H.</b> (2024). <i>Engineering Minicells from</i>
+      Lactiplantibacillus plantarum <i>for a Drug Delivery Platform.</i>
+      M.S. thesis, Kyungpook National University.</p>
+  </div>
+
+  <p class="contrib">Five conference presentations (KIChE 2026, KSIEC 2025 ×2, KMB 2024 ×2) are listed in the
+    <a href="cv.pdf">CV</a>.</p>
+</section>
+
+<section id="lab">
+  <h2>From the bench</h2>
+  <div class="gallery" id="gallery"></div>
+</section>
+
+<footer class="wrap" style="padding-left:0;padding-right:0">
+  <p>
+    Hyemin Kang · <a href="mailto:hyeminkang.hk@gmail.com">hyeminkang.hk@gmail.com</a> ·
+    <a href="https://orcid.org/0009-0001-4520-5574">ORCID 0009-0001-4520-5574</a>
+  </p>
+  <p>Daejeon, Republic of Korea</p>
+</footer>
+
+</div>
+
+<script>
+// Add a photo: drop the file in photos/ and add one line here.
+const PHOTOS = [
+  {src:"photos/chibio.jpg",  title:"Chi.Bio chemostat",
+   caption:"Benchtop continuous culture under Python control — the first in the lab. Steady state held for 73 h."},
+];
+
+document.getElementById("gallery").innerHTML = PHOTOS.map(p => `
+  <figure>
+    <img src="${p.src}" alt="${p.title}" loading="lazy">
+    <figcaption><b>${p.title}</b>${p.caption}</figcaption>
+  </figure>`).join("") ||
+  `<p style="color:var(--muted)">Photographs coming soon.</p>`;
+
+const btn = document.getElementById("theme");
+try { if (localStorage.theme) document.documentElement.dataset.theme = localStorage.theme; } catch(e){}
+btn.onclick = () => {
+  const dark = matchMedia("(prefers-color-scheme:dark)").matches;
+  const cur = document.documentElement.dataset.theme || (dark ? "dark" : "light");
+  const next = cur === "dark" ? "light" : "dark";
+  document.documentElement.dataset.theme = next;
+  try { localStorage.theme = next; } catch(e){}
+};
+</script>
+</body>
+</html>
