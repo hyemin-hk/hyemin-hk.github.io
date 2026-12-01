@@ -87,6 +87,21 @@ figure img{width:100%; aspect-ratio:4/3; object-fit:cover; display:block; backgr
 figcaption{font-family:system-ui,sans-serif; font-size:13px; color:var(--muted); padding:10px 12px; line-height:1.45}
 figcaption b{color:var(--fg); font-weight:600; display:block; margin-bottom:2px}
 
+figure[tabindex]{cursor:zoom-in}
+figure[tabindex]:focus-visible{outline:2px solid var(--accent); outline-offset:2px}
+#lb{width:min(1100px,94vw); max-height:92vh; padding:0; border:1px solid var(--line);
+  border-radius:12px; background:var(--card); color:var(--fg); overflow:auto}
+#lb::backdrop{background:rgba(10,10,12,.78)}
+#lb img{width:100%; height:auto; display:block; background:#fff}
+.lb-text{padding:18px 22px 22px; font-family:system-ui,-apple-system,"Segoe UI",Pretendard,sans-serif}
+.lb-text h3{font-size:20px; margin:0 0 8px}
+.lb-text p{margin:0; font-size:15px; line-height:1.6; color:var(--muted)}
+.lb-act{display:flex; gap:14px; align-items:center; justify-content:space-between; margin-top:16px !important}
+.lb-act a{font-size:14px}
+#lb-close{font:inherit; font-size:14px; padding:7px 16px; border:1px solid var(--line);
+  border-radius:999px; background:transparent; color:var(--fg); cursor:pointer}
+#lb-close:hover{border-color:var(--accent)}
+
 footer{padding:40px 0 60px; border-top:1px solid var(--line);
   font-family:system-ui,sans-serif; font-size:14px; color:var(--muted)}
 #theme{position:fixed; top:14px; right:14px; width:34px; height:34px; border-radius:50%;
@@ -95,6 +110,18 @@ footer{padding:40px 0 60px; border-top:1px solid var(--line);
 </style>
 </head>
 <body>
+<dialog id="lb">
+  <img id="lb-img" alt="">
+  <div class="lb-text">
+    <h3 id="lb-title"></h3>
+    <p id="lb-cap"></p>
+    <p class="lb-act">
+      <a id="lb-open" href="#" target="_blank" rel="noopener">Open original in a new tab ↗</a>
+      <button id="lb-close" type="button">Close</button>
+    </p>
+  </div>
+</dialog>
+
 <button id="theme" title="Toggle theme">◐</button>
 
 <div class="wrap">
@@ -254,10 +281,10 @@ footer{padding:40px 0 60px; border-top:1px solid var(--line);
 
     <!-- 캡처를 photos/ 에 넣으면 자동으로 뜬다. 없으면 조용히 사라진다. -->
     <div class="gallery" style="margin-top:20px">
-      <figure><img src="photos/biseo-calendar.png" alt="Calendar view"
+      <figure tabindex="0"><img src="photos/biseo-calendar.png" alt="Calendar view"
         onerror="this.closest('figure').remove()" loading="lazy">
         <figcaption><b>Calendar</b>Tasks dropped onto a day, with waiting time scheduled around.</figcaption></figure>
-      <figure><img src="photos/biseo-papers.png" alt="Paper feed"
+      <figure tabindex="0"><img src="photos/biseo-papers.png" alt="Paper feed"
         onerror="this.closest('figure').remove()" loading="lazy">
         <figcaption><b>Paper feed</b>Each day's hits sorted into must-read, recommended and peripheral.</figcaption></figure>
     </div>
@@ -335,11 +362,32 @@ const PHOTOS = [
 ];
 
 document.getElementById("gallery").innerHTML = PHOTOS.map(p => `
-  <figure>
+  <figure tabindex="0">
     <img src="${p.src}" alt="${p.title}" loading="lazy">
     <figcaption><b>${p.title}</b>${p.caption}</figcaption>
   </figure>`).join("") ||
   `<p style="color:var(--muted)">Photographs coming soon.</p>`;
+
+// 사진 클릭 → 팝업(네이티브 dialog). 원본은 새 탭 링크로도 연다.
+const lb = document.getElementById("lb");
+document.addEventListener("click", e => {
+  const fig = e.target.closest("figure[tabindex]");
+  if (!fig || !lb.showModal) return;
+  const img = fig.querySelector("img"), cap = fig.querySelector("figcaption");
+  lb.querySelector("#lb-img").src = img.src;
+  lb.querySelector("#lb-img").alt = img.alt;
+  lb.querySelector("#lb-title").textContent = cap.querySelector("b") ? cap.querySelector("b").textContent : img.alt;
+  lb.querySelector("#lb-cap").textContent = cap.textContent.replace(lb.querySelector("#lb-title").textContent, "").trim();
+  lb.querySelector("#lb-open").href = img.src;
+  lb.showModal();
+});
+document.addEventListener("keydown", e => {
+  if (e.key !== "Enter") return;
+  const fig = document.activeElement && document.activeElement.closest("figure[tabindex]");
+  if (fig) fig.click();
+});
+lb.addEventListener("click", e => { if (e.target === lb) lb.close(); });
+document.getElementById("lb-close").onclick = () => lb.close();
 
 const btn = document.getElementById("theme");
 try { if (localStorage.theme) document.documentElement.dataset.theme = localStorage.theme; } catch(e){}
