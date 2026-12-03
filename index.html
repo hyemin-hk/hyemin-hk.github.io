@@ -58,10 +58,13 @@ section{scroll-margin-top:64px}
 
 header{padding:56px 0 46px}
 header h1{font-size:40px; margin:0 0 10px}
-.top{display:flex; gap:28px; align-items:flex-start}
+.top{display:flex; gap:36px; align-items:center}
 .top>div{flex:1; min-width:0}
-.avatar{width:132px; height:132px; border-radius:50%; object-fit:cover; object-position:50% 25%;
-  border:1px solid var(--line); flex:none; margin-top:6px}
+.avatar{width:252px; aspect-ratio:3/4; height:auto; border-radius:14px; object-fit:cover;
+  object-position:50% 20%; border:1px solid var(--line); flex:none; margin-top:4px;
+  box-shadow:0 14px 34px rgba(17,22,30,.13)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .avatar{box-shadow:0 14px 34px rgba(0,0,0,.4)}}
+:root[data-theme="dark"] .avatar{box-shadow:0 14px 34px rgba(0,0,0,.4)}
 .role{font-size:18px; color:var(--muted); margin:0 0 22px}
 .lede{font-size:19px; margin:0 0 24px}
 .links{display:flex; flex-wrap:wrap; gap:10px; font-family:system-ui,sans-serif; font-size:14px}
@@ -128,7 +131,9 @@ footer{padding:40px 0 60px; border-top:1px solid var(--line);
   font-family:system-ui,sans-serif; font-size:14px; color:var(--muted)}
 #theme{position:fixed; bottom:16px; right:16px; width:34px; height:34px; border-radius:50%;
   border:1px solid var(--line); background:var(--card); color:var(--muted); cursor:pointer; font-size:15px}
-@media(max-width:600px){.bar-name{display:none} header{padding:32px 0 36px} header h1{font-size:32px} section{padding:38px 0}}
+@media(max-width:760px){.top{gap:24px} .avatar{width:180px}}
+@media(max-width:600px){.bar-name{display:none} header{padding:32px 0 36px} header h1{font-size:32px} section{padding:38px 0}
+  .top{flex-direction:column-reverse; align-items:flex-start; gap:20px} .avatar{width:52%; min-width:150px}}
 </style>
 </head>
 <body>
