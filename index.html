@@ -107,6 +107,7 @@ figure{margin:0; background:var(--card); border:1px solid var(--line); border-ra
 figure img{width:100%; aspect-ratio:4/3; object-fit:cover; display:block; background:var(--accent-soft)}
 figcaption{font-family:system-ui,sans-serif; font-size:13px; color:var(--muted); padding:10px 12px; line-height:1.45}
 figcaption b{color:var(--fg); font-weight:600; display:block; margin-bottom:2px}
+.when{display:block; margin-top:7px; font-size:12px; letter-spacing:.02em; opacity:.7}
 
 figure[tabindex]{cursor:zoom-in}
 figure[tabindex]:focus-visible{outline:2px solid var(--accent); outline-offset:2px}
@@ -136,6 +137,7 @@ footer{padding:40px 0 60px; border-top:1px solid var(--line);
   <div class="lb-text">
     <h3 id="lb-title"></h3>
     <p id="lb-cap"></p>
+    <p id="lb-when" class="when"></p>
     <p class="lb-act">
       <a id="lb-open" href="#" target="_blank" rel="noopener">Open original in a new tab ↗</a>
       <button id="lb-close" type="button">Close</button>
@@ -336,10 +338,10 @@ footer{padding:40px 0 60px; border-top:1px solid var(--line);
     <div class="gallery" style="margin-top:20px">
       <figure tabindex="0"><img src="photos/biseo-calendar.png" alt="Calendar view"
         onerror="this.closest('figure').remove()" loading="lazy">
-        <figcaption><b>Calendar</b>A working week. Unassigned tasks sit in the right-hand tray with their deadline and hands-on time; the assistant places them into the gaps, scheduling around the waits. One entry is blurred — it carries someone else's name.</figcaption></figure>
+        <figcaption><b>Calendar</b>A working week. Unassigned tasks sit in the right-hand tray with their deadline and hands-on time; the assistant places them into the gaps, scheduling around the waits. One entry is blurred — it carries someone else's name.<span class="when">Screenshot, December 2026</span></figcaption></figure>
       <figure tabindex="0"><img src="photos/biseo-papers.png" alt="Paper feed"
         onerror="this.closest('figure').remove()" loading="lazy">
-        <figcaption><b>Paper feed</b>148 papers over seven days, grouped by publication date and ranked against my keyword profile. Each entry opens with the abstract and the reason it was selected.</figcaption></figure>
+        <figcaption><b>Paper feed</b>148 papers over seven days, grouped by publication date and ranked against my keyword profile. Each entry opens with the abstract and the reason it was selected.<span class="when">Screenshot, December 2026</span></figcaption></figure>
     </div>
   </div>
 </section>
@@ -420,22 +422,22 @@ footer{padding:40px 0 60px; border-top:1px solid var(--line);
 <script>
 // Add a photo: drop the file in photos/ and add one line here.
 const PHOTOS = [
-  {src:"photos/chemostat-setup.jpg", title:"Chi.Bio chemostat, as built",
+  {src:"photos/chemostat-setup.jpg", title:"Chi.Bio chemostat, as built", date:"2024",
    caption:"Benchtop continuous culture under Python control — the first in the lab. Dilution rates 0.2 / 0.4 / 0.6 h⁻¹, steady state held for 73 h."},
-  {src:"photos/chibio-boards.jpg", title:"Chi.Bio hardware, before assembly",
+  {src:"photos/chibio-boards.jpg", title:"Chi.Bio hardware, before assembly", date:"",
    caption:"Control board and reactor unit as they arrive. The instrument came as parts and a Python backend; getting it running was its own project."},
-  {src:"photos/chibio-interface.jpg", title:"Control interface, customized",
+  {src:"photos/chibio-interface.jpg", title:"Control interface, customized", date:"March 2024",
    caption:"The browser control surface served by the device — OD regulation, thermometry, stir and pump rates, optogenetics, custom program. We modified it for this experiment; the Python backend talking to this page was where the communication errors had to be resolved."},
-  {src:"photos/chibio-reactor.jpg", title:"Reactor and pump train",
+  {src:"photos/chibio-reactor.jpg", title:"Reactor and pump train", date:"2024",
    caption:"Pharmed tubing after the earlier material leaked; silicon stopper and blunt needle to hold internal pressure. Every one of these was its own failure first."},
-  {src:"photos/chibio-od.jpg", title:"OD regulation readout",
+  {src:"photos/chibio-od.jpg", title:"OD regulation readout", date:"2024",
    caption:"Live OD, thermometry and pumping. The interface was modified for this experiment with a CS collaborator."},
 ];
 
 document.getElementById("gallery").innerHTML = PHOTOS.map(p => `
   <figure tabindex="0">
     <img src="${p.src}" alt="${p.title}" loading="lazy">
-    <figcaption><b>${p.title}</b>${p.caption}</figcaption>
+    <figcaption><b>${p.title}</b>${p.caption}${p.date ? `<span class="when">Photographed ${p.date}</span>` : ""}</figcaption>
   </figure>`).join("") ||
   `<p style="color:var(--muted)">Photographs coming soon.</p>`;
 
@@ -447,8 +449,12 @@ document.addEventListener("click", e => {
   const img = fig.querySelector("img"), cap = fig.querySelector("figcaption");
   lb.querySelector("#lb-img").src = img.src;
   lb.querySelector("#lb-img").alt = img.alt;
+  const when = cap.querySelector(".when");
+  const body = cap.cloneNode(true);
+  if (body.querySelector(".when")) body.querySelector(".when").remove();
   lb.querySelector("#lb-title").textContent = cap.querySelector("b") ? cap.querySelector("b").textContent : img.alt;
-  lb.querySelector("#lb-cap").textContent = cap.textContent.replace(lb.querySelector("#lb-title").textContent, "").trim();
+  lb.querySelector("#lb-cap").textContent = body.textContent.replace(lb.querySelector("#lb-title").textContent, "").trim();
+  lb.querySelector("#lb-when").textContent = when ? when.textContent : "";
   lb.querySelector("#lb-open").href = img.src;
   lb.showModal();
 });
