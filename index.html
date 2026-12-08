@@ -98,6 +98,18 @@ li{margin-bottom:5px}
   text-transform:uppercase; color:var(--accent); margin:0 0 8px; font-weight:600}
 .note{font-size:15px; color:var(--muted); font-style:italic; margin-top:14px}
 
+/* news */
+.news{list-style:none; margin:0; padding:0}
+.news li{display:flex; gap:16px; margin-bottom:13px; font-size:16px}
+.news li:last-child{margin-bottom:0}
+.news .date{font-family:system-ui,sans-serif; font-size:13.5px; color:var(--muted);
+  flex:none; width:88px; padding-top:3px; letter-spacing:.01em}
+@media(max-width:600px){.news li{flex-direction:column; gap:1px} .news .date{width:auto; padding-top:0}}
+
+/* wide software screenshots */
+.shots{display:grid; gap:14px; margin-top:20px}
+.shots figure img{aspect-ratio:auto; object-fit:contain; background:#fff}
+
 /* publications */
 .pub{margin-bottom:22px; font-size:16px}
 .pub .authors b{color:var(--fg)}
@@ -157,9 +169,10 @@ footer{padding:40px 0 60px; border-top:1px solid var(--line);
     <a class="bar-name" href="#top">Hyemin Kang</a>
     <div class="bar-links">
       <a href="#about">About</a>
+      <a href="#news">News</a>
+      <a href="#publications">Papers</a>
       <a href="#research">Research</a>
       <a href="#software">Software</a>
-      <a href="#publications">Papers</a>
       <a href="#talks">Conferences</a>
       <a href="#lab">Lab</a>
       <a href="cv.pdf">CV</a>
@@ -204,6 +217,62 @@ footer{padding:40px 0 60px; border-top:1px solid var(--line);
   <p><b>Research interests</b> — microbial chassis engineering for greenhouse-gas valorization and
      environmental application; engineered probiotics and live biotherapeutics; closing the
      design–build–test–learn loop with ML-guided design and laboratory automation.</p>
+  <p><b>I am applying for PhD positions starting Fall 2027</b>, in microbiology and microbial
+     genetics — groups that engineer microbes that have not been domesticated yet.</p>
+</section>
+
+<section id="news">
+  <h2>News</h2>
+  <ul class="news">
+    <li><span class="date">Apr. 2026</span><span>Our semi-automated DBTL work on isoprene synthase was presented at the <b>KIChE Spring Meeting</b>.</span></li>
+    <li><span class="date">Nov. 2025</span><span>Two presentations at <b>KSIEC</b> — biofoundry workflows for enzyme engineering, and cell-free screening with automation.</span></li>
+    <li><span class="date">Sep. 2025</span><span>The <i>L. plantarum</i> minicell platform paper is out in <i>J. Microbiol. Biotechnol.</i></span></li>
+    <li><span class="date">Jul. 2025</span><span>Joined the <b>Synthetic Biology Research Center, KRIBB</b> as a Post-Master's Fellow — ML-guided enzyme evolution on the K-Biofoundry chain.</span></li>
+    <li><span class="date">May 2025</span><span>My <b>first-author protocol paper</b> is out in <i>Journal of Microbiology</i>.</span></li>
+    <li><span class="date">Feb. 2025</span><span>M.S. in Life Science conferred, Kyungpook National University.</span></li>
+    <li><span class="date">Jan. 2025</span><span>Korean patent <b>KR 10-2755505 B1</b> granted — <i>Lactobacillus</i>-derived minicells and their use.</span></li>
+    <li><span class="date">Jun. 2024</span><span>Presented the minicell vaccine-delivery work at the <b>Korean Society for Microbiology and Biotechnology</b> annual meeting.</span></li>
+    <li><span class="date">Mar. 2024</span><span>Served as <b>Lab Leader</b> at the Laboratory for Microbial Systems Engineering, KNU, through August — operations, shared equipment and LMO biosafety compliance.</span></li>
+    <li><span class="date">Sep. 2023</span><span>Graduate Student Learning Coach at KNU for Cell Biology and Introduction to Life Science, through Spring 2024.</span></li>
+  </ul>
+</section>
+
+<section id="publications">
+  <h2>Publications &amp; patent</h2>
+
+  <div class="pub">
+    <p class="authors"><b>Kang, H.</b>, Kim, D., &amp; Kim, J. (2025).
+      Protocol for the generation and purification of minicells from
+      <i>Lactiplantibacillus plantarum</i>.
+      <span class="venue">Journal of Microbiology</span>, 63(5), e2412002.
+      <a href="https://doi.org/10.71150/jm.2412002">doi:10.71150/jm.2412002</a></p>
+    <p class="contrib">First author. Cited five times by the follow-up platform paper as the
+      methodological basis, including as the source of its only strain.</p>
+  </div>
+
+  <div class="pub">
+    <p class="authors">Park, J., Chang, S., <b>Kang, H.</b>, Yi, S., Jang, I. H., Lee, K. A.,
+      Kim, D., &amp; Kim, J. (2025). A safe and versatile minicell platform derived from
+      <i>Lactiplantibacillus plantarum</i> for biotechnological applications.
+      <span class="venue">Journal of Microbiology and Biotechnology</span>, 35, e2507031.
+      <a href="https://doi.org/10.4014/jmb.2503.07031">doi:10.4014/jmb.2503.07031</a></p>
+    <p class="contrib">Performed the majority of the experimental work reported, excluding the
+      animal study and Figs. 1 and 2A. Figures 2B, 2C and 4 continue directly from my M.S. thesis.</p>
+  </div>
+
+  <div class="pub">
+    <p class="authors">Kim, D. H., Kim, J. H., &amp; <b>Kang, H. M.</b>
+      <i>Minicells derived from</i> Lactobacillus <i>sp. and their use.</i>
+      Korean patent <b>KR 10-2755505 B1</b> — granted 2025.</p>
+    <p class="contrib">Co-inventor, three named inventors.</p>
+  </div>
+
+  <div class="pub">
+    <p class="authors"><b>Kang, H.</b> (2024). <i>Engineering Minicells from</i>
+      Lactiplantibacillus plantarum <i>for a Drug Delivery Platform.</i>
+      M.S. thesis, Kyungpook National University.</p>
+  </div>
+
 </section>
 
 <section id="research">
@@ -283,10 +352,9 @@ footer{padding:40px 0 60px; border-top:1px solid var(--line);
     <p class="kicker">Lab automation · design led</p>
     <h3>KUMA — from variant list to well-level genotype</h3>
     <p>
-      An end-to-end pipeline joining the two ends of a mutagenesis round that used to be manual:
-      <b>KURO</b> turns a variant candidate list into primer designs and liquid-handler plate maps
-      (Echo or JANUS), and <b>MAME</b> takes the Nanopore run folder and resolves it by combinatorial
-      demultiplexing to well-level read assignment.
+      One round of mutagenesis, end to end. <b>Kuro</b> turns a variant list into scored primers and
+      96-well plate maps for the liquid handlers; <b>Mame</b> takes the Nanopore run folder back and
+      returns a per-well verdict on which clones carry the intended mutation.
     </p>
     <p>
       I specified, designed and drove it across three project proposals and twenty-odd revision
@@ -294,12 +362,22 @@ footer{padding:40px 0 60px; border-top:1px solid var(--line);
       design: <b>8 design errors eliminated</b> and the <b>Tm spread halved</b> (SD 0.74 → 0.39 °C).
       That design window is now the standard in the center.
     </p>
-    <p class="meta" style="margin-top:-2px">
-      Repository (implementation):
-      <a href="https://github.com/gyuminlee-repo/kuma">github.com/gyuminlee-repo/kuma</a>
-    </p>
     <div class="tags"><span class="tag">primer design</span><span class="tag">plate mapping</span>
       <span class="tag">demultiplexing</span><span class="tag">human error removal</span></div>
+
+    <div class="shots">
+      <figure tabindex="0"><img src="photos/kuma-overview.svg" alt="KUMA pipeline overview"
+        onerror="this.closest('figure').remove()" loading="lazy">
+        <figcaption><b>One round</b>Design in Kuro, build and sequence at the bench, test in Mame, and the measured activities seed the next round. A single project id carries a design through to the verdict that checks it.<span class="when">Figure from the KUMA repository</span></figcaption></figure>
+      <figure tabindex="0"><img src="photos/kuma-kuro-output.png" alt="Kuro design output screen"
+        onerror="this.closest('figure').remove()" loading="lazy">
+        <figcaption><b>Kuro output</b>91 primer pairs designed from a variant list and seated onto a 96-well plate, with the Tm distribution and the design report alongside. Demo project, not experimental data.<span class="when">Screenshot from the KUMA repository</span></figcaption></figure>
+    </div>
+
+    <p class="meta" style="margin-top:14px">
+      Open source, GPL-2.0 — implementation and figures:
+      <a href="https://github.com/gyuminlee-repo/kuma">github.com/gyuminlee-repo/kuma</a>
+    </p>
   </div>
 
   <div class="feature">
@@ -351,43 +429,6 @@ footer{padding:40px 0 60px; border-top:1px solid var(--line);
   </div>
 </section>
 
-<section id="publications">
-  <h2>Publications &amp; patent</h2>
-
-  <div class="pub">
-    <p class="authors"><b>Kang, H.</b>, Kim, D., &amp; Kim, J. (2025).
-      Protocol for the generation and purification of minicells from
-      <i>Lactiplantibacillus plantarum</i>.
-      <span class="venue">Journal of Microbiology</span>, 63(5), e2412002.
-      <a href="https://doi.org/10.71150/jm.2412002">doi:10.71150/jm.2412002</a></p>
-    <p class="contrib">First author. Cited five times by the follow-up platform paper as the
-      methodological basis, including as the source of its only strain.</p>
-  </div>
-
-  <div class="pub">
-    <p class="authors">Park, J., Chang, S., <b>Kang, H.</b>, Yi, S., Jang, I. H., Lee, K. A.,
-      Kim, D., &amp; Kim, J. (2025). A safe and versatile minicell platform derived from
-      <i>Lactiplantibacillus plantarum</i> for biotechnological applications.
-      <span class="venue">Journal of Microbiology and Biotechnology</span>, 35, e2507031.
-      <a href="https://doi.org/10.4014/jmb.2503.07031">doi:10.4014/jmb.2503.07031</a></p>
-    <p class="contrib">Performed the majority of the experimental work reported, excluding the
-      animal study and Figs. 1 and 2A. Figures 2B, 2C and 4 continue directly from my M.S. thesis.</p>
-  </div>
-
-  <div class="pub">
-    <p class="authors">Kim, D. H., Kim, J. H., &amp; <b>Kang, H. M.</b>
-      <i>Minicells derived from</i> Lactobacillus <i>sp. and their use.</i>
-      Korean patent <b>KR 10-2755505 B1</b> — granted 2025.</p>
-    <p class="contrib">Co-inventor, three named inventors.</p>
-  </div>
-
-  <div class="pub">
-    <p class="authors"><b>Kang, H.</b> (2024). <i>Engineering Minicells from</i>
-      Lactiplantibacillus plantarum <i>for a Drug Delivery Platform.</i>
-      M.S. thesis, Kyungpook National University.</p>
-  </div>
-
-</section>
 
 <section id="talks">
   <h2>Conferences</h2>
